@@ -73,7 +73,7 @@ pip3 install --user pandas scikit-learn imbalanced-learn matplotlib seaborn xgbo
 cd ~/Desktop/MIT\ maruza/
 
 # Ishga tushir
-python3 fraud_detection_v2.py
+python3 fraud_detection.py
 ```
 
 ### 🪟 Windows
@@ -83,7 +83,7 @@ python3 fraud_detection_v2.py
 cd C:\Users\<ISMING>\Desktop\
 
 :: Ishga tushir
-python fraud_detection_v2.py
+python fraud_detection.py
 ```
 
 ### 🍎 macOS
@@ -93,7 +93,7 @@ python fraud_detection_v2.py
 cd ~/Desktop/
 
 # Ishga tushir
-python3 fraud_detection_v2.py
+python3 fraud_detection.py
 ```
 
 ---
