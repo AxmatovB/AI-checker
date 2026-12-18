@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Dataset (150 MB, GitHub limitidan katta) — data/README.md ga qarang
+data/*.csv
+
+# Dastur natijalari
+results/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

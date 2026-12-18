@@ -1,211 +1,221 @@
-# 🔍 Kredit Karta Firibgarligi Aniqlash Tizimi
-### Ma'lumotlarni Intellektual Tahlil — Variant 4
+<p align="center">
+  <img src="assets/banner.png" alt="Fraudulent Transaction Detector — kredit karta firibgarligini aniqlash" width="100%">
+</p>
 
-> 5 ta Machine Learning model birgalikda ishlaydi.  
-> Dataset: 284,807 ta haqiqiy bank tranzaksiyasi (Kaggle — ULB).  
-> Natija: Fraud yoki Normal — 97%+ aniqlik bilan.
+<p align="center">
+  <a href="#haqida">Haqida</a> ·
+  <a href="#natijalar">Natijalar</a> ·
+  <a href="#dastur-oynalari">Dastur oynalari</a> ·
+  <a href="#ornatish">O'rnatish</a> ·
+  <a href="#ishga-tushirish">Ishga tushirish</a> ·
+  <a href="#qanday-ishlaydi">Qanday ishlaydi</a> ·
+  <a href="#loyiha-tuzilmasi">Tuzilma</a> ·
+  <a href="#dataset">Dataset</a> ·
+  <a href="#testlar">Testlar</a> ·
+  <a href="#ozgarishlar">O'zgarishlar</a> ·
+  <a href="#litsenziya">Litsenziya</a>
+</p>
 
----
+## Haqida
 
-## 📋 Talablar
+Kredit karta tranzaksiyalarida firibgarlikni (fraud) aniqlovchi o'quv loyihasi. "Ma'lumotlarni intellektual tahlil" fani, 4-variant.
 
-- Python **3.8** yoki undan yuqori
-- Internet (o'rnatish uchun, bir marta)
-- `creditcard.csv` fayli (Kaggle dan yuklab olingan)
+- **5 ta model:** Logistic Regression, Decision Tree, Random Forest, XGBoost, LightGBM.
+- **Muvozanatsiz ma'lumot:** fraud atigi 0.173%, shuning uchun train qismiga SMOTE qo'llanadi.
+- **Tkinter GUI:** 10 qadamli jarayon logi, 10 ta grafik galereyasi va "Real Test" oynasi.
+- **Oynasiz rejim:** `--headless` bilan hamma qadamlar terminalda bajariladi.
 
----
+## Natijalar
 
-## ⚙️ Kutubxonalarni O'rnatish
+Quyidagi raqamlar shu repodagi kodni [Kaggle creditcard.csv](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) ustida ishga tushirib o'lchangan (2026-12-18, Python 3.12):
 
-### 🐧 Linux (Ubuntu / Debian)
+`python fraud_detection.py --headless` · test ulushi 20% (stratified) · `random_state=42` · SMOTE faqat train qismiga · threshold 0.5
+
+Test to'plami: 56,962 tranzaksiya, shundan 98 tasi fraud.
+
+| Model | ROC-AUC | PR-AUC | Precision | Recall | F1 | Topilgan fraud | Noto'g'ri signal |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Random Forest** ★ | **0.9799** | 0.8307 | 0.5321 | 0.8469 | 0.6535 | 83 / 98 | 73 |
+| XGBoost | 0.9774 | **0.8556** | **0.6176** | 0.8571 | **0.7179** | 84 / 98 | 52 |
+| Logistic Regression | 0.9701 | 0.7149 | 0.0586 | **0.9184** | 0.1102 | 90 / 98 | 1,445 |
+| LightGBM | 0.9685 | 0.8111 | 0.4508 | 0.8878 | 0.5979 | 87 / 98 | 106 |
+| Decision Tree | 0.8950 | 0.4262 | 0.0790 | 0.8061 | 0.1439 | 79 / 98 | 921 |
+
+★ Dastur g'olibni ROC-AUC bo'yicha tanlaydi. PR-AUC, Precision va F1 bo'yicha esa XGBoost oldinda: u kamroq noto'g'ri signal beradi.
+
+Accuracy jadvalda yo'q, chunki bu datasetda u aldamchi: hamma tranzaksiyani "normal" deb aytgan model ham 99.83% accuracy oladi.
+
+<p align="center"><img src="docs/images/05_all_models_comparison.png" alt="Barcha modellar taqqoslamasi" width="100%"></p>
+<p align="center"><img src="docs/images/07_confusion_matrices.png" alt="Barcha modellar confusion matrix" width="100%"></p>
+<p align="center"><img src="docs/images/06_roc_curves.png" alt="ROC va Precision-Recall egri chiziqlari" width="100%"></p>
+
+<details>
+<summary>Boshqa grafiklar</summary>
+
+<p align="center"><img src="docs/images/01_dataset_overview.png" alt="Dataset umumiy ko'rinishi" width="100%"></p>
+<p align="center"><img src="docs/images/04_smote_comparison.png" alt="SMOTE oldin va keyin" width="100%"></p>
+<p align="center"><img src="docs/images/08_feature_importance.png" alt="Feature importance" width="100%"></p>
+<p align="center"><img src="docs/images/10_final_summary.png" alt="Yakuniy xulosa" width="100%"></p>
+
+</details>
+
+## Dastur oynalari
+
+| Asosiy oyna | Galereya | Real Test |
+|---|---|---|
+| <img src="docs/images/gui-done.png" alt="Asosiy oyna"> | <img src="docs/images/gui-gallery.png" alt="Galereya"> | <img src="docs/images/gui-realtest.png" alt="Real Test"> |
+
+Skrinshotlar Linux'da olingan, shuning uchun shrift va ranglar Windows yoki macOS'dagidan biroz farq qilishi mumkin.
+
+## O'rnatish
+
+Python 3.9 yoki yangiroq kerak (sinov Python 3.12 da o'tgan).
 
 ```bash
-# 1. Python va pip borligini tekshir
-python3 --version
-pip3 --version
-
-# 2. Agar tkinter yo'q bo'lsa (GUI uchun kerak)
-sudo apt-get install python3-tk
-
-# 3. Barcha kutubxonalarni o'rnat
-pip3 install pandas scikit-learn imbalanced-learn matplotlib seaborn xgboost lightgbm Pillow --break-system-packages
-
-# 4. Agar --break-system-packages ishlamasa
-pip3 install pandas scikit-learn imbalanced-learn matplotlib seaborn xgboost lightgbm Pillow --user
+git clone https://github.com/AxmatovB/Fraudulent-transaction-detector.git
+cd Fraudulent-transaction-detector
+python -m venv .venv
 ```
 
-### 🪟 Windows
+Virtual muhitni yoqing:
+
+```bash
+# Linux / macOS
+source .venv/bin/activate
+```
 
 ```cmd
-:: 1. Python borligini tekshir (CMD yoki PowerShell da)
-python --version
-pip --version
-
-:: 2. Barcha kutubxonalarni o'rnat
-pip install pandas scikit-learn imbalanced-learn matplotlib seaborn xgboost lightgbm Pillow
-
-:: Agar xatolik chiqsa, yangilab ko'r
-pip install --upgrade pip
-pip install pandas scikit-learn imbalanced-learn matplotlib seaborn xgboost lightgbm Pillow
+:: Windows
+.venv\Scripts\activate
 ```
 
-### 🍎 macOS
+Kutubxonalarni o'rnating:
 
 ```bash
-# 1. Homebrew orqali Python o'rnatish (agar yo'q bo'lsa)
-brew install python3
-
-# 2. Kutubxonalarni o'rnat
-pip3 install pandas scikit-learn imbalanced-learn matplotlib seaborn xgboost lightgbm Pillow
-
-# Agar xatolik chiqsa
-pip3 install --user pandas scikit-learn imbalanced-learn matplotlib seaborn xgboost lightgbm Pillow
+pip install -r requirements.txt
 ```
 
----
-
-## ▶️ Dasturni Ishga Tushirish
-
-### 🐧 Linux
+GUI uchun tkinter kerak. Windows va macOS'dagi python.org o'rnatuvchisida u bor. Linux'da alohida o'rnatiladi:
 
 ```bash
-# Fayl joylashgan papkaga o't
-cd ~/Desktop/MIT\ maruza/
-
-# Ishga tushir
-python3 fraud_detection.py
+sudo apt-get install python3-tk   # Ubuntu / Debian
+brew install python-tk            # macOS (Homebrew Python)
 ```
 
-### 🪟 Windows
+So'ng `creditcard.csv` ni Kaggle'dan yuklab, `data/` papkasiga qo'ying ([data/README.md](data/README.md)).
 
-```cmd
-:: Fayl joylashgan papkaga o't
-cd C:\Users\<ISMING>\Desktop\
+## Ishga tushirish
 
-:: Ishga tushir
+**GUI:**
+
+```bash
 python fraud_detection.py
 ```
 
-### 🍎 macOS
+`data/creditcard.csv` bo'lsa, u avtomatik tanlanadi. Bo'lmasa, "creditcard.csv Tanlash" tugmasi bilan ko'rsating.
+
+1. Modellarni va test ulushini tanlang, SMOTE'ni yoqing yoki o'chiring.
+2. "TAHLILNI BOSHLASH" ni bosing. Log har bir qadamni tushuntirib boradi.
+3. Tugagach "GALEREYANI OCHISH" da 10 ta grafikni tafsiri bilan ko'ring.
+4. "REAL TEST" da test to'plamidan normal yoki fraud tranzaksiya oling va 5 model ovozini ko'ring.
+
+**Oynasiz rejim:**
 
 ```bash
-# Fayl joylashgan papkaga o't
-cd ~/Desktop/
-
-# Ishga tushir
-python3 fraud_detection.py
+python fraud_detection.py --headless
+python fraud_detection.py --headless --csv path/to/creditcard.csv --out natijalar/
+python fraud_detection.py --headless --models XGBoost LightGBM --no-smote --test-size 0.3
 ```
 
----
+Natijalar standart holatda `results/` papkasiga yoziladi (`--out` yoki `FRAUD_OUTPUT_DIR` bilan o'zgartiriladi):
 
-## 🚀 Ishlatish Qo'llanmasi
-
-Dastur ochilgandan keyin quyidagi tartibda ish qiling:
-
-```
-1️⃣  "📁 creditcard.csv Tanlash" tugmasini bosing
-    └─ Yuklab olingan creditcard.csv faylini ko'rsating
-
-2️⃣  Modellarni tanlang (barcha 5 tasi tavsiya etiladi)
-    ├─ 🔵 Logistic Regression  — klassik baseline
-    ├─ 🟠 Decision Tree        — daraxt modeli
-    ├─ 🟢 Random Forest        — 100 ta daraxt
-    ├─ 🔴 XGBoost              — gradient boosting
-    └─ 🟣 LightGBM             — eng tez va aniq
-
-3️⃣  "▶ TAHLILNI BOSHLASH" tugmasini bosing
-    └─ 10 qadam ko'rinadi, har biri batafsil tushuntiriladi
-    └─ Vaqt: ~3-10 daqiqa (kompyuter tezligiga qarab)
-
-4️⃣  Tahlil tugagandan keyin:
-    ├─ "🖼 GALEREYANI OCHISH"  → 10 ta grafik batafsil tafsir bilan
-    └─ "🧪 REAL TEST"          → tranzaksiya simulatsiyasi
-
-5️⃣  Real Test oynasida:
-    ├─ "✅ Normal Namuna" — haqiqiy normal tranzaksiya yuklanadi
-    ├─ "🚨 Fraud Namuna"  — haqiqiy fraud tranzaksiya yuklanadi
-    └─ "🔍 TEKSHIRISH"   → 5 model ovoz beradi, natija chiqadi
-```
-
----
-
-## 📁 Natijalar
-
-Tahlil tugagandan keyin `Desktop/Test/` papkasida quyidagi fayllar paydo bo'ladi:
-
-| Fayl | Nima ko'rsatadi |
-|------|----------------|
-| `01_dataset_overview.png` | Dataset umumiy ko'rinishi |
-| `02_missing_and_distribution.png` | Bo'sh qiymatlar va taqsimot |
-| `03_correlation_heatmap.png` | O'zgaruvchilar korrelyatsiyasi |
-| `04_smote_comparison.png` | SMOTE oldin/keyin taqqoslash |
-| `05_all_models_comparison.png` | 5 model taqqoslamasi |
-| `06_roc_curves.png` | ROC va Precision-Recall |
-| `07_confusion_matrices.png` | Barcha modellar Confusion Matrix |
-| `08_feature_importance.png` | Eng muhim belgilar |
-| `09_winner_model_deep.png` | G'olib model chuqur tahlili |
+| Fayl | Mazmuni |
+|---|---|
+| `01_dataset_overview.png` | Klass taqsimoti, vaqt va summa grafiklari |
+| `02_missing_and_distribution.png` | Bo'sh qiymatlar, V1–V6 taqsimoti |
+| `03_correlation_heatmap.png` | V1–V14, Amount, Time, Class korrelyatsiyasi |
+| `04_smote_comparison.png` | SMOTE oldin va keyin, PCA 2D |
+| `05_all_models_comparison.png` | 5 model metrikalari |
+| `06_roc_curves.png` | ROC va Precision-Recall egri chiziqlari |
+| `07_confusion_matrices.png` | Har bir model confusion matrix |
+| `08_feature_importance.png` | RF, XGBoost, LightGBM uchun top-20 belgi |
+| `09_winner_model_deep.png` | G'olib model: threshold tahlili, radar, jadval |
 | `10_final_summary.png` | Yakuniy xulosa |
-| `natijalar_xulosa.txt` | Barcha natijalar matn ko'rinishida |
+| `natijalar_xulosa.txt` | Barcha metrikalar matn ko'rinishida |
+| `metrics.json` | Metrikalar JSON'da (faqat `--headless`) |
 
----
+Bu kompyuterda `--headless` to'liq tahlil taxminan 80 soniya oldi. Vaqt protsessorga bog'liq. GUI esa logni o'qish oson bo'lishi uchun qadamlar orasida ataylab to'xtab turadi, shuning uchun u sekinroq.
 
-## ❓ Tez-Tez Uchraydigan Xatolar
+## Qanday ishlaydi
 
-### `ModuleNotFoundError: No module named 'tkinter'`
+1. **O'qish:** CSV yuklanadi va kerakli 31 ta ustun borligi tekshiriladi.
+2. **EDA:** bo'sh qiymatlar, duplikatlar, klass taqsimoti va summa statistikasi.
+3. **Bo'lish va miqyoslash:** stratified train/test bo'linadi. `Time` va `Amount` uchun `StandardScaler` faqat train qismiga o'rgatiladi.
+4. **SMOTE:** faqat train qismiga qo'llanadi (227,845 → 454,902 qator). Test to'plami haqiqiy taqsimotda qoladi.
+5. **Modellar:** SMOTE'dan keyin klasslar teng, shuning uchun qo'shimcha og'irlik berilmaydi. SMOTE o'chirilsa, `class_weight="balanced"` va `scale_pos_weight` ishlatiladi.
+6. **Baholash:** ROC-AUC, PR-AUC, F1, Precision, Recall, Accuracy va confusion matrix.
+7. **Grafiklar va xulosa:** 10 ta PNG va matnli hisobot.
+
+## Loyiha tuzilmasi
+
+```
+Fraudulent-transaction-detector/
+├── fraud_detection.py        # ishga tushirish: GUI yoki --headless
+├── fraud_detector/
+│   ├── config.py             # ranglar, model nomlari, papkalar
+│   ├── core.py               # o'qish, bo'lish, SMOTE, modellar, metrikalar
+│   ├── plots.py              # 10 ta grafik va matnli xulosa
+│   ├── cli.py                # oynasiz tahlil
+│   └── gui/
+│       ├── app.py            # asosiy oyna
+│       ├── gallery.py        # grafiklar galereyasi
+│       └── real_test.py      # tranzaksiyani tekshirish oynasi
+├── tests/test_pipeline.py    # tezkor testlar (sun'iy ma'lumotda)
+├── data/README.md            # creditcard.csv shu yerga qo'yiladi
+├── docs/images/              # README rasmlari
+├── assets/                   # banner va uni yaratuvchi skript
+├── requirements.txt
+└── LICENSE
+```
+
+## Dataset
+
+[Credit Card Fraud Detection](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud), ULB Machine Learning Group, Kaggle.
+
+| Xususiyat | Qiymat |
+|---|---|
+| Tranzaksiyalar | 284,807 (2 kun, `Time` 0–172,792 soniya) |
+| Fraud | 492 ta (0.173%) |
+| Ustunlar | `Time`, `V1`–`V28` (PCA), `Amount`, `Class` |
+| Bo'sh qiymatlar | 0 |
+| To'liq takrorlangan qatorlar | 1,081 |
+| O'rtacha summa | normal $88.29, fraud $122.21 |
+| Mediana summa | normal $22.00, fraud $9.25 |
+
+Bu qiymatlar faylning o'zidan hisoblangan. Fayl 150 MB bo'lgani uchun repoga qo'shilmagan.
+
+## Testlar
+
 ```bash
-# Linux
-sudo apt-get install python3-tk
-
-# macOS
-brew install python-tk
+python -m unittest discover -s tests -v
 ```
 
-### `ImportError: cannot import name 'ImageTk' from 'PIL'`
-```bash
-pip3 install --upgrade Pillow --break-system-packages
-# yoki
-pip3 install --upgrade Pillow --user
-```
+Testlar sun'iy ma'lumotda bir necha soniyada ishlaydi, haqiqiy dataset kerak emas. Ular scaler faqat train'ga o'rgatilishini, SMOTE'dan keyin ikki marta og'irlik berilmasligini, noto'g'ri CSV rad etilishini va to'liq tahlil 10 ta grafik yaratishini tekshiradi.
 
-### `ModuleNotFoundError: No module named 'lightgbm'`
-```bash
-pip3 install lightgbm --break-system-packages
-```
+## O'zgarishlar
 
-### `ModuleNotFoundError: No module named 'xgboost'`
-```bash
-pip3 install xgboost --break-system-packages
-```
+**v2.0 (2026-12-18)**
 
-### Dastur juda sekin ishlayapti
-- Bu normal — 284,807 ta ma'lumot katta hajm
-- Random Forest va XGBoost ko'proq vaqt oladi (~2-5 daqiqa)
-- Sabr qiling, progress bar ko'rinadi
+- `StandardScaler` endi faqat train qismiga o'rgatiladi. Avval butun datasetga o'rgatilardi va test ma'lumoti o'rgatishga sizardi.
+- SMOTE'dan keyin fraud klassi ikkinchi marta kuchaytirilmaydi. Avval XGBoost'ga `scale_pos_weight≈577` berilardi va u ko'p noto'g'ri signal berardi. Shu sozlamada o'lchanganda XGBoost'ning Precision'i 0.2464 → 0.6176, F1'i 0.3848 → 0.7179 bo'ldi, ROC-AUC esa 0.9800 → 0.9774.
+- GUI endi fon oqimidan yangilanmaydi (Tkinter thread-safe emas). Bu tasodifiy qotish va xatolarning oldini oladi.
+- Qayta tahlilda eski modellar va eski grafiklar tozalanadi.
+- "Real Test" namunalari test to'plamidan olinadi, modellar ularni o'rgatishda ko'rmagan.
+- Xulosada SMOTE holati to'g'ri yoziladi, Precision 0 bo'lganda xato bermaydi.
+- Eskirgan parametrlar yangilandi (`use_label_encoder`, `boxplot(labels=)`, LogisticRegression `C`).
+- Bitta 2,400 qatorli fayl `fraud_detector/` paketiga bo'lindi, `--headless` rejimi, testlar, `requirements.txt`, `.gitignore` va litsenziya qo'shildi.
+- Natijalar `Desktop/Test/` o'rniga loyihadagi `results/` papkasiga yoziladi.
 
----
+## Litsenziya
 
-## 📊 Dataset Haqida
-
-- **Manba:** [Kaggle — ULB Machine Learning Group](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)
-- **Fayl:** `creditcard.csv` (150.83 MB)
-- **Hajmi:** 284,807 ta tranzaksiya
-- **Ustunlar:** Time, V1...V28 (PCA), Amount, Class
-- **Fraud ulushi:** 492 ta (0.172%) — imbalanced dataset
-
----
-
-## 🎓 Loyiha Haqida
-
-```
-Talaba  : [Ismingiz]
-Fan     : Ma'lumotlarni Intellektual Tahlil
-Variant : 4 — Fraud Detection
-Dataset : Credit Card Fraud Detection (Kaggle)
-Modellar: Logistic Regression, Decision Tree,
-          Random Forest, XGBoost, LightGBM
-Metrika : ROC-AUC (asosiy), F1, Precision, Recall
-```
-
----
-
-*Savollar bo'lsa — README ni qayta o'qing yoki xato xabarini to'liq ko'chiring.*
+[MIT](LICENSE) © 2026 Axmatov Boburjon

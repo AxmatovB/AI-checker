@@ -1,9 +1,13 @@
-pandas
-numpy
-scikit-learn
-imbalanced-learn
-matplotlib
-seaborn
-xgboost
-lightgbm
-Pillow
+# Python 3.9+ kerak. Sinovdan o'tgan versiyalar (2026-12-18, Python 3.12):
+#   pandas 3.1.2, numpy 2.5.5, scikit-learn 1.10.0, imbalanced-learn 0.14.2,
+#   matplotlib 3.11.2, seaborn 0.13.2, xgboost 3.4.1, lightgbm 4.7.0, Pillow 13.0.0
+# GUI uchun tkinter ham kerak (pip bilan o'rnatilmaydi, README'ga qarang).
+pandas>=1.5
+numpy>=1.23
+scikit-learn>=1.2
+imbalanced-learn>=0.10
+matplotlib>=3.9
+seaborn>=0.12
+xgboost>=1.7
+lightgbm>=3.3
+Pillow>=9.1
