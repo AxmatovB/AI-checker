@@ -95,7 +95,7 @@ Kutubxonalarni o'rnating:
 pip install -r requirements.txt
 ```
 
-GUI uchun tkinter kerak. Windows va macOS'dagi python.org o'rnatuvchisida u bor. Linux'da alohida o'rnatiladi:
+GUI uchun tkinter kerak. Windows va macOS'dagi python.org o'rnatuvchisida u bor. Linux'da va Homebrew Python'da alohida o'rnatiladi:
 
 ```bash
 sudo apt-get install python3-tk   # Ubuntu / Debian
